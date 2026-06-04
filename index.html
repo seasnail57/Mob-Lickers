@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mob Lickers</title>
+
+<style>
+body {
+    font-family: Arial;
+    text-align: center;
+    background: #12121f;
+    color: white;
+}
+
+#mobName {
+    font-size: 32px;
+    margin: 40px 0;
+}
+
+button {
+    padding: 12px 22px;
+    font-size: 18px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    background: #4caf50;
+    color: white;
+}
+
+#score {
+    font-size: 22px;
+    margin-top: 15px;
+}
+
+#message {
+    margin-top: 10px;
+    color: #bbb;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Mob Lickers</h1>
+
+<div id="mobName"></div>
+
+<br>
+
+<button onclick="lickMob()">LICK IT</button>
+
+<div id="score">Score: 0</div>
+<div id="message"></div>
+
+<script>
+let score = 0;
+
+const mobs = [
+    { name: "Cow", points: 1, weight: 12 },
+    { name: "Pig", points: 1, weight: 12 },
+    { name: "Sheep", points: 1, weight: 12 },
+    { name: "Chicken", points: 1, weight: 12 },
+    { name: "Rabbit", points: 1, weight: 10 },
+
+    { name: "Villager", points: 3, weight: 6 },
+    { name: "Horse", points: 2, weight: 6 },
+    { name: "Cat", points: 2, weight: 6 },
+    { name: "Wolf", points: 3, weight: 6 },
+
+    { name: "Zombie", points: 5, weight: 5 },
+    { name: "Skeleton", points: 6, weight: 4 },
+    { name: "Creeper", points: 10, weight: 2 },
+    { name: "Enderman", points: 12, weight: 2 },
+
+    { name: "Blaze", points: 10, weight: 2 },
+    { name: "Ghast", points: 15, weight: 1 },
+
+    { name: "Wither", points: 75, weight: 1 }
+];
+
+// safe weighted random
+function randomMob() {
+    let total = 0;
+    for (let i = 0; i < mobs.length; i++) {
+        total += mobs[i].weight;
+    }
+
+    let r = Math.random() * total;
+
+    for (let i = 0; i < mobs.length; i++) {
+        r -= mobs[i].weight;
+        if (r <= 0) return mobs[i];
+    }
+
+    return mobs[0];
+}
+
+// START IMMEDIATELY (no loading system at all)
+let currentMob = randomMob();
+document.getElementById("mobName").innerText = currentMob.name;
+
+function lickMob() {
+    score += currentMob.points;
+
+    document.getElementById("score").innerText = "Score: " + score;
+    document.getElementById("message").innerText =
+        "You licked a " + currentMob.name + " +" + currentMob.points;
+
+    currentMob = randomMob();
+    document.getElementById("mobName").innerText = currentMob.name;
+}
+</script>
+
+</body>
+</html>
